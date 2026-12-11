@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ITO Monitor</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◉</span>
+      <div>
+        <div class="brand-name">ITO MONITOR</div>
+        <div class="brand-sub" data-i18n="tagline"></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="clock" id="clock"></span>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <!-- Ticker strip -->
+  <section class="tickers" aria-labelledby="tickersTitle">
+    <div class="section-head">
+      <h2 id="tickersTitle" data-i18n="watchlist"></h2>
+      <form class="add-ticker" id="addTickerForm">
+        <input id="addTickerInput" type="text" autocomplete="off" spellcheck="false"
+               data-i18n-placeholder="addPlaceholder">
+        <button type="submit" data-i18n="add"></button>
+        <button type="button" id="resetTickers" class="ghost" data-i18n="reset"></button>
+      </form>
+    </div>
+    <div class="ticker-grid" id="tickerGrid"></div>
+    <p class="fineprint" data-i18n="tickerNote"></p>
+  </section>
+
+  <main class="layout">
+    <div class="col-main">
+      <!-- World map -->
+      <section class="panel map-panel" aria-labelledby="mapTitle">
+        <div class="section-head">
+          <h2 id="mapTitle" data-i18n="mapTitle"></h2>
+          <div class="legend">
+            <span><i class="dot sev-1"></i><span data-i18n="sevLow"></span></span>
+            <span><i class="dot sev-3"></i><span data-i18n="sevMid"></span></span>
+            <span><i class="dot sev-5"></i><span data-i18n="sevHigh"></span></span>
+          </div>
+        </div>
+        <div class="map-wrap" id="mapWrap">
+          <svg id="worldMap" role="img" aria-label="World event map"></svg>
+          <div class="map-tip" id="mapTip" hidden></div>
+        </div>
+      </section>
+
+      <!-- Severity + summary cards -->
+      <section class="panel summary-panel" aria-labelledby="summaryTitle">
+        <div class="section-head">
+          <h2 id="summaryTitle" data-i18n="summaryTitle"></h2>
+          <span class="updated" id="summaryUpdated"></span>
+        </div>
+        <div class="summary-grid">
+          <div class="gauge-card">
+            <div class="gauge-title" data-i18n="gaugeTitle"></div>
+            <svg id="gauge" viewBox="0 0 200 120" aria-hidden="true"></svg>
+            <div class="gauge-score" id="gaugeScore">–</div>
+            <div class="gauge-label" id="gaugeLabel"></div>
+            <div class="gauge-delta" id="gaugeDelta"></div>
+            <p class="gauge-why" id="gaugeWhy"></p>
+            <p class="fineprint" data-i18n="gaugeNote"></p>
+          </div>
+          <div class="cards" id="summaryCards"></div>
+        </div>
+        <p class="ai-badge" data-i18n="aiNotice"></p>
+      </section>
+    </div>
+
+    <!-- News feed -->
+    <aside class="panel news-panel" aria-labelledby="newsTitle">
+      <div class="section-head">
+        <h2 id="newsTitle" data-i18n="newsTitle"></h2>
+        <span class="updated" id="newsUpdated"></span>
+      </div>
+      <div class="news-filters" id="newsFilters"></div>
+      <ol class="news-list" id="newsList"></ol>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="disclaimer"></p>
+    <p data-i18n="credits"></p>
+  </footer>
+
+  <script src="assets/vendor/d3.min.js"></script>
+  <script src="assets/vendor/topojson-client.min.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/tickers.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

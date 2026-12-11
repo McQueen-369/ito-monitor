@@ -1,0 +1,79 @@
+name: Update data and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 15 minutes (offset from :00, when GitHub's scheduler is busiest).
+    # News refreshes every run; the AI summary only when it is older than SUMMARY_MIN_AGE_MIN.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_summary:
+        description: 'Regenerate the AI summary now'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Restore last published data from the live site
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          for f in news summary; do
+            if curl -fsSL "$BASE/data/$f.json" -o "/tmp/$f.json" && node -e "JSON.parse(require('fs').readFileSync('/tmp/$f.json','utf8'))"; then
+              cp "/tmp/$f.json" "data/$f.json"; echo "restored $f.json"
+            else
+              echo "no published $f.json yet"
+            fi
+          done
+
+      - name: Fetch news
+        run: node scripts/fetch_news.mjs
+
+      - name: AI summary
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          SUMMARY_MIN_AGE_MIN: ${{ (github.event_name == 'workflow_dispatch' && inputs.force_summary) && '0' || vars.SUMMARY_MIN_AGE_MIN || '55' }}
+        run: node scripts/summarize.mjs
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r index.html assets data _site/
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,18 @@
+{
+  "_note": "Public RSS/Atom feeds fetched by scripts/fetch_news.mjs. Edit freely. A feed that fails is skipped.",
+  "max_items_per_feed": 40,
+  "max_age_hours": 48,
+  "feeds": [
+    { "source": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "source": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
+    { "source": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "source": "NPR World", "url": "https://feeds.npr.org/1004/rss.xml" },
+    { "source": "The Guardian World", "url": "https://www.theguardian.com/world/rss" },
+    { "source": "The Guardian Business", "url": "https://www.theguardian.com/uk/business/rss" },
+    { "source": "DW", "url": "https://rss.dw.com/rdf/rss-en-all" },
+    { "source": "UN News", "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml" },
+    { "source": "CNBC", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114" },
+    { "source": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/" },
+    { "source": "Focus Taiwan", "url": "https://focustaiwan.tw/rss/aall.xml" }
+  ]
+}
